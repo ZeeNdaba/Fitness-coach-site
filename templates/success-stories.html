@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories | FitCoach</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar (Same as index.html) -->
+    <nav class="navbar">
+        <div class="logo">FITCOACH</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="success-stories.html">Success Stories</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="burger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Success Stories Page Content -->
+    <section class="all-stories">
+        <h2>SUCCESS STORIES</h2>
+        
+        <!-- Existing Stories Grid -->
+        <!--<div class="stories-grid">
+            <div class="story-card">
+                <p>"I gained 10kg of muscle in 6 months!"</p>
+                <h4>- Mark T.</h4>
+            </div>
+            <div class="story-card">
+                <p>"Finally ran my first marathon at 50!"</p>
+                <h4>- Lisa M.</h4>
+            </div>
+            (Add more stories here)
+        </div>-->
+
+        <div class="stories-grid">
+            {% for story in stories %}
+            <div class="story-card">
+                <p>"{{ story[1] }}"</p>
+                <h4>- {{ story[0] }}</h4>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Form to Submit New Story -->
+        <div class="submit-story">
+            <h3>Share Your Story</h3>
+            <form id="story-form">
+                <input type="text" placeholder="Your Name" required>
+                <textarea placeholder="Your Success Story" required></textarea>
+                <button type="submit" class="cta-button">SUBMIT</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p>&copy; 2023 FitCoach. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- Add this script for form handling -->
+    <script>
+        document.getElementById("story-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("Thank you for sharing your story! It will be reviewed and posted soon.");
+            this.reset();
+        });
+    </script>
+</body>
+</html>
