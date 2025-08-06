@@ -8,8 +8,30 @@ app = Flask(__name__)
 DATABASE_URL = os.environ.get('DATABASE_URL')
 
 def get_db_connection():
-    conn = psycopg.connect(DATABASE_URL, sslmode='require')
-    return conn
+    try:
+        conn = psycopg.connect(DATABASE_URL, sslmode='require')  # Fix: 'sslmodes' → 'sslmode'
+        return conn
+    except Exception as e:
+        print(f"DB Connection Error: {e}")  # Check Render logs for this
+        raise
+
+def init_db():
+    conn = get_db_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS stories (
+            id SERIAL PRIMARY KEY,
+            name TEXT NOT NULL,
+            story TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    """)
+    conn.commit()
+    cur.close()
+    conn.close()
+
+# Call this when starting your app
+init_db()
 
 @app.route("/")
 def home():
@@ -53,3 +75,5 @@ if __name__ == "__main__":
     conn.close()
     
     app.run(debug=True)
+    
+    
