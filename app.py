@@ -27,7 +27,7 @@ def success_stories():
             conn.commit()
             cur.close()
             conn.close()
-        return redirect(url_for("success_stories"))
+        return render_template('success_stories.html')
     
     conn = get_db_connection()
     cur = conn.cursor()
