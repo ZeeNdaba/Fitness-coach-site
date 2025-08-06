@@ -12,11 +12,11 @@
     <nav class="navbar">
         <div class="logo">FITCOACH</div>
         <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#about">About</a></li>
-            <li><a href="index.html#services">Services</a></li>
-            <li><a href="success-stories.html">Success Stories</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('home') }}#about">About</a></li>
+            <li><a href="{{ url_for('home') }}#services">Services</a></li>
+            <li><a href="{{ url_for('success_stories') }}">Success Stories</a></li>
+            <li><a href="{{ url_for('home') }}#contact">Contact</a></li>
         </ul>
         <div class="burger">
             <i class="fas fa-bars"></i>
@@ -28,7 +28,7 @@
         <h2>SUCCESS STORIES</h2>
         
         <!-- Existing Stories Grid -->
-        <!--<div class="stories-grid">
+        <div class="stories-grid">
             <div class="story-card">
                 <p>"I gained 10kg of muscle in 6 months!"</p>
                 <h4>- Mark T.</h4>
@@ -37,8 +37,7 @@
                 <p>"Finally ran my first marathon at 50!"</p>
                 <h4>- Lisa M.</h4>
             </div>
-            (Add more stories here)
-        </div>-->
+        </div>
 
         <div class="stories-grid">
             {% for story in stories %}
