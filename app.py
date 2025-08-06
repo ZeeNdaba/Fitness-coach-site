@@ -15,7 +15,7 @@ def get_db_connection():
 def home():
     return render_template("index.html")
 
-@app.route("/success-stories", methods=["GET", "POST"])
+@app.route("/success_stories", methods=["GET", "POST"])
 def success_stories():
     if request.method == "POST":
         name = request.form.get("name")
@@ -35,7 +35,7 @@ def success_stories():
     stories = cur.fetchall()
     cur.close()
     conn.close()
-    return render_template("success-stories.html", stories=stories)
+    return render_template("success_stories.html", stories=stories)
 
 if __name__ == "__main__":
     # Create table if it doesn't exist (for local testing)
