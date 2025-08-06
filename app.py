@@ -39,25 +39,31 @@ def home():
 
 @app.route("/success_stories", methods=["GET", "POST"])
 def success_stories():
+    # Handle form submission
     if request.method == "POST":
         name = request.form.get("name")
         story = request.form.get("story")
         if name and story:
             conn = get_db_connection()
             cur = conn.cursor()
-            cur.execute("INSERT INTO stories (name, story) VALUES (%s, %s)", (name, story))
+            cur.execute(
+                "INSERT INTO stories (name, story) VALUES (%s, %s)", 
+                (name, story)
+            )
             conn.commit()
             cur.close()
             conn.close()
-        return render_template('success_stories.html')
-    
+            return redirect(url_for('success_stories'))  # Fix #3: Redirect after POST
+
+    # Always fetch stories (for both GET and POST-redirect)
     conn = get_db_connection()
     cur = conn.cursor()
-    cur.execute("SELECT name, story FROM stories;")
+    cur.execute("SELECT name, story FROM stories ORDER BY created_at DESC;")  # Newest first
     stories = cur.fetchall()
     cur.close()
     conn.close()
-    return render_template("success_stories.html", stories=stories)
+    
+    return render_template("success_stories.html", stories=stories)  # Fix #2: Pass stories
 
 if __name__ == "__main__":
     # Create table if it doesn't exist (for local testing)
@@ -75,5 +81,19 @@ if __name__ == "__main__":
     conn.close()
     
     app.run(debug=True)
+    
+    # Add this at the bottom of app.py
+with app.app_context():
+    conn = get_db_connection()
+    cur = conn.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS stories (
+            id SERIAL PRIMARY KEY,
+            name TEXT NOT NULL,
+            story TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    conn.commit()
     
     
