@@ -39,21 +39,27 @@ def home():
 
 @app.route("/success_stories", methods=["GET", "POST"])
 def success_stories():
-    # Handle form submission
     if request.method == "POST":
         name = request.form.get("name")
         story = request.form.get("story")
+        print(f"Form data received: {name}, {story}")  # Debug log
+        
         if name and story:
-            conn = get_db_connection()
-            cur = conn.cursor()
-            cur.execute(
-                "INSERT INTO stories (name, story) VALUES (%s, %s)", 
-                (name, story)
-            )
-            conn.commit()
-            cur.close()
-            conn.close()
-            return redirect(url_for('success_stories'))  # Fix #3: Redirect after POST
+            try:
+                conn = get_db_connection()
+                cur = conn.cursor()
+                cur.execute(
+                    "INSERT INTO stories (name, story) VALUES (%s, %s)", 
+                    (name, story)
+                )
+                conn.commit()
+                print("Story saved successfully!")  # Debug log
+                return redirect(url_for('success_stories'))
+            except Exception as e:
+                print(f"Database error: {e}")  # Debug log
+            finally:
+                cur.close()
+                conn.close()
 
     # Always fetch stories (for both GET and POST-redirect)
     conn = get_db_connection()
@@ -98,7 +104,7 @@ with app.app_context():
     conn.commit()
     cur.close()
     conn.close()
-    
+
 
             
     

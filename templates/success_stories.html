@@ -50,10 +50,10 @@
         <!-- Form to Submit New Story -->
         <div class="submit-story">
             <h3>Share Your Story</h3>
-            <form id="story-form">
-                <input type="text" placeholder="Your Name" required>
-                <textarea placeholder="Your Success Story" required></textarea>
-                <button type="submit" class="cta-button">SUBMIT</button>
+            <form method="POST" action="{{ url_for('success_stories') }}">
+                <input type="text" name="name" required>
+                <textarea name="story" required></textarea>
+                <button type="submit">Submit</button>
             </form>
         </div>
     </section>
