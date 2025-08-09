@@ -30,10 +30,6 @@
         <!-- Existing Stories Grid -->
         <div class="stories-grid">
             <div class="story-card">
-                <p>"I gained 10kg of muscle in 6 months!"</p>
-                <h4>- Mark T.</h4>
-            </div>
-            <div class="story-card">
                 <p>"Finally ran my first marathon at 50!"</p>
                 <h4>- Lisa M.</h4>
             </div>
@@ -42,10 +38,13 @@
         <div class="stories-grid">
             {% for story in stories %}
             <div class="story-card">
-                <p>"{{ story[1] }}"</p>  <!-- Story text -->
-                <h4>- {{ story[0] }}</h4>  <!-- Name -->
+                <p>"{{ story[1] }}"</p>
+                <h4>— {{ story[0] }}</h4>
             </div>
+            {% else %}  <!-- Shows if no stories exist -->
+            <p>No success stories yet. Be the first to share!</p>
             {% endfor %}
+        </div>
         </div>
 
         <!-- Form to Submit New Story -->

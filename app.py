@@ -65,24 +65,25 @@ def success_stories():
     
     return render_template("success_stories.html", stories=stories)  # Fix #2: Pass stories
 
-if __name__ == "__main__":
-    # Create table if it doesn't exist (for local testing)
+@app.route("/check_stories")
+def check_stories():
     conn = get_db_connection()
     cur = conn.cursor()
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS stories (
-            id SERIAL PRIMARY KEY,
-            name TEXT NOT NULL,
-            story TEXT NOT NULL
-        );
-    """)
-    conn.commit()
-    cur.close()
-    conn.close()
-    
-    app.run(debug=True)
-    
-    # Add this at the bottom of app.py
+    cur.execute("SELECT * FROM stories;")
+    stories = cur.fetchall()
+    return f"Stories in DB: {stories}"  # Shows raw data
+
+@app.route("/test_db")  
+def test_db():  
+    try:  
+        conn = get_db_connection()  
+        cur = conn.cursor()  
+        cur.execute("INSERT INTO stories (name, story) VALUES ('TEST', 'Does this save?')")  
+        conn.commit()  
+        return "Test data added!"  
+    except Exception as e:  
+        return f"Error: {str(e)}"  
+
 with app.app_context():
     conn = get_db_connection()
     cur = conn.cursor()
@@ -95,5 +96,10 @@ with app.app_context():
         )
     """)
     conn.commit()
+    cur.close()
+    conn.close()
+    
+
+            
     
     
