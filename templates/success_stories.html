@@ -37,16 +37,6 @@
                 <p>"Finally ran my first marathon at 50!"</p>
                 <h4>- Lisa M.</h4>
             </div>
-            <div class="stories-grid">
-            {% for story in stories %}
-            <div class="story-card">
-                <p>"{{ story[1] }}"</p>
-                <h4>— {{ story[0] }}</h4>
-            </div>
-            {% else %}  <!-- Shows if no stories exist -->
-            <p>No success stories yet. Be the first to share!</p>
-            {% endfor %}
-            </div>
         </div>
 
         <div class="stories-grid">
@@ -59,7 +49,7 @@
             <p>No success stories yet. Be the first to share!</p>
             {% endfor %}
         </div>
-
+        </div>
 
         <!-- Form to Submit New Story -->
         <div class="submit-story">
