@@ -79,22 +79,24 @@ def send_email(name, email, message):
     msg = EmailMessage()
     msg.set_content(f"""
     New message from your website:
-    
+
     Name: {name}
     Email: {email}
     Message: {message}
     """)
-    
+
     msg['Subject'] = f"New contact from {name}"
-    msg['From'] = os.getenv("EMAIL_USER")  # Reads from Render env vars
-    msg['To'] = os.getenv("EMAIL_USER")    # Sends to yourself
-    
-    # Send using Gmail (or your email provider)
-    with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
-        smtp.login(os.getenv("EMAIL_USER"), os.getenv("EMAIL_PASSWORD"))
-        smtp.send_message(msg)
-        
-    print(f"Attempting to send email to {os.getenv('EMAIL_USER')}")  # Check logs
+    msg['From'] = os.getenv("EMAIL_USER")
+    msg['To'] = os.getenv("EMAIL_USER")
+
+    try:
+        with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+            smtp.login(os.getenv("EMAIL_USER"), os.getenv("EMAIL_PASSWORD"))
+            smtp.send_message(msg)
+            print("Email sent successfully!")
+    except Exception as e:
+        print(f"SMTP Error: {e}")
+        raise  # Helps debug in Flask # Check logs
         
 @app.route("/contact", methods=["POST"])
 def contact():
@@ -113,6 +115,7 @@ def contact():
             send_email(name, email, message)
             return redirect(url_for('home'))  # <-- Returns to homepage
         except Exception as e:
+            print(f"Email Failed to Send: {e}")
             return f"<script>alert('Error: {e}'); window.history.back();</script>"  # <-- Shows popup
         
    
