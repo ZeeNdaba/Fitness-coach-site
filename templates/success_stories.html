@@ -51,9 +51,9 @@
         <div class="submit-story">
             <h3>Share Your Story</h3>
             <form method="POST" action="{{ url_for('success_stories') }}">
-                <input type="text" name="name" required>
-                <textarea name="story" required></textarea>
-                <button type="submit">Submit</button>
+                <input type="text" name="name" placeholder="Your Name" required>
+                <textarea name="story" placeholder="Your Success Story" required></textarea>
+                <button type="submit" class="cta-button">Submit</button>
             </form>
         </div>
     </section>
