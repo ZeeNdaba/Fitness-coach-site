@@ -1,6 +1,10 @@
-from flask import Flask, render_template, request, redirect, url_for
 import os
+from flask import Flask, render_template, request, redirect, url_for
 import psycopg  # PostgreSQL library
+import smtplib
+from email.message import EmailMessage
+import re
+
 
 app = Flask(__name__)
 
@@ -70,6 +74,48 @@ def success_stories():
     conn.close()
     
     return render_template("success_stories.html", stories=stories)  # Fix #2: Pass stories
+
+def send_email(name, email, message):
+    msg = EmailMessage()
+    msg.set_content(f"""
+    New message from your website:
+    
+    Name: {name}
+    Email: {email}
+    Message: {message}
+    """)
+    
+    msg['Subject'] = f"New contact from {name}"
+    msg['From'] = os.getenv("EMAIL_USER")  # Reads from Render env vars
+    msg['To'] = os.getenv("EMAIL_USER")    # Sends to yourself
+    
+    # Send using Gmail (or your email provider)
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+        smtp.login(os.getenv("EMAIL_USER"), os.getenv("EMAIL_PASSWORD"))
+        smtp.send_message(msg)
+        
+    print(f"Attempting to send email to {os.getenv('EMAIL_USER')}")  # Check logs
+        
+@app.route("/contact", methods=["POST"])
+def contact():
+    if request.method == "POST":
+        name = request.form.get("name")
+        email = request.form.get("email")
+        message = request.form.get("message")
+    
+        if not all([name, email, message]):
+            return "Missing fields", 400
+        
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
+            return "Invalid email format", 400
+
+        try:
+            send_email(name, email, message)
+            return redirect(url_for('home'))  # <-- Returns to homepage
+        except Exception as e:
+            return f"<script>alert('Error: {e}'); window.history.back();</script>"  # <-- Shows popup
+        
+   
 
 @app.route("/check_stories")
 def check_stories():
